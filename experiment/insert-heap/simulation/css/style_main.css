@@ -43,6 +43,13 @@ input[type="number"] {
   display: None;
 }
 
+/* The Observations box had a fixed inline height (10vh), so longer messages
+   spilled over the buttons below it; let it grow with its text. */
+#comment-box-bigger {
+  height: auto !important;
+  min-height: 10vh;
+}
+
 /* Add responsive styles */
 @media (max-width: 768px) {
   #mainContent {
@@ -52,5 +59,16 @@ input[type="number"] {
   #canvas {
     width: 100% !important;
     height: auto !important;
+  }
+  /* Below 768px Bootstrap's col-md-* classes make each button 100% wide;
+     with the 1% side margins they ran past the screen edge. */
+  .button-input {
+    width: 98%;
+    margin-left: 1%;
+    margin-right: 1%;
+  }
+  /* The platform's .comment-box is 30vw wide, which made messages very narrow. */
+  #comment-box-bigger {
+    width: 96%;
   }
 }

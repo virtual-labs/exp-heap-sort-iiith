@@ -25,12 +25,22 @@
 // or implied, of the University of San Francisco
 
 var observationCounter = 0;
+var lastComment = null;
 
 function displayComment(text) {
   // Skip empty, whitespace-only, or number-only text
   if (!text || text.trim() === "" || /^\d+$/.test(text.trim())) {
     return;
   }
+  // The animation library reports each label update twice in the same step
+  // (ObjectManager.setText and AnimatedLabel.setText), so log it only once.
+  if (text === lastComment) {
+    return;
+  }
+  lastComment = text;
+  Promise.resolve().then(function () {
+    lastComment = null;
+  });
   observationCounter++;
   var logDiv = document.getElementById("observation-log");
   var entry = document.createElement("div");
@@ -55,6 +65,10 @@ var ARRAY_INITIAL_X = 30;
 
 var ARRAY_Y_POS = 50;
 var ARRAY_LABEL_Y_POS = 17;
+
+// Row below the tree that receives the extracted minimums in ascending order
+var OUTPUT_Y_POS = 430;
+var OUTPUT_TITLE_Y_POS = 392;
 
 var isAnimating = false;
 
@@ -131,44 +145,140 @@ class HeapSort extends Algorithm {
     this.descriptLabel1 = this.nextIndex++;
     this.descriptLabel2 = this.nextIndex++;
     this.cmd("CreateLabel", this.descriptLabel1, "", 20, 40, 0);
+    this.createOutputRow();
     //this.cmd("CreateLabel", this.descriptLabel2, "", this.nextIndex, 40, 120, 0);
     this.animationManager.StartNewAnimation(this.commands);
     this.animationManager.skipForward();
     this.animationManager.clearHistory();
   }
 
+  // Creates the empty "Sorted output" row shown below the tree.
+  createOutputRow() {
+    this.outputRects = new Array(ARRAY_SIZE);
+    this.outputTitle = this.nextIndex++;
+    this.cmd(
+      "CreateLabel",
+      this.outputTitle,
+      "Sorted output (ascending):",
+      (this.ArrayXPositions[1] + this.ArrayXPositions[ARRAY_SIZE - 1]) / 2,
+      OUTPUT_TITLE_Y_POS
+    );
+    for (var i = 1; i < ARRAY_SIZE; i++) {
+      this.outputRects[i] = this.nextIndex++;
+      this.cmd(
+        "CreateRectangle",
+        this.outputRects[i],
+        "",
+        ARRAY_ELEM_WIDTH,
+        ARRAY_ELEM_HEIGHT,
+        this.ArrayXPositions[i],
+        OUTPUT_Y_POS
+      );
+    }
+  }
+
+  // Empties the output row and shows the whole heap array again.
+  clearOutputRow() {
+    for (var i = 1; i < ARRAY_SIZE; i++) {
+      this.cmd("SetText", this.outputRects[i], "");
+      this.cmd("SetAlpha", this.arrayRects[i], 1);
+    }
+  }
+
   heapsortCallback(event) {
+    // Always sort the generated array, so the demo can be repeated.
+    for (var k = 1; k < ARRAY_SIZE; k++) {
+      this.arrayData[k] = this.oldData[k];
+    }
+    displayComment(
+      "Heap Sort with a min-heap: build the min-heap, then repeatedly move the minimum (root) to the next position of the Sorted output row."
+    );
     this.commands = this.buildHeap("");
 
     this.cmd("Step");
 
     this.cmd("Step");
-    for (var i = ARRAY_SIZE - 1; i > 1; i--) {
+    var outIndex = 1;
+    for (var i = ARRAY_SIZE - 1; i >= 1; i--) {
+      var minValue = this.arrayData[1];
       this.cmd(
         "SetText",
         this.descriptLabel1,
-        `Extracting maximum element (${this.arrayData[1]}) from heap of size ${i}.`
+        `Extracting minimum element (${minValue}) from heap of size ${i} into the sorted output.`
       );
       this.cmd("Step");
-      this.swap(i, 1);
-      this.cmd("SetAlpha", this.arrayRects[i], 0.2);
-      this.cmd("Delete", this.circleObjs[i]);
-      this.currentHeapSize = i - 1;
+      // Move the root (current minimum) to the next free output position.
       this.cmd(
-        "SetText",
-        this.descriptLabel1,
-        `Restoring heap property by pushing down the new root (${
-          this.arrayData[1]
-        }) in reduced heap of size ${i - 1}.`
+        "CreateLabel",
+        this.swapLabel1,
+        minValue,
+        this.HeapXPositions[1],
+        this.HeapYPositions[1]
+      );
+      this.cmd("SetText", this.circleObjs[1], "");
+      this.cmd("SetText", this.arrayRects[1], "");
+      this.cmd(
+        "Move",
+        this.swapLabel1,
+        this.ArrayXPositions[outIndex],
+        OUTPUT_Y_POS
       );
       this.cmd("Step");
-      this.pushDown(1);
-    }
-    for (i = 1; i < ARRAY_SIZE; i++) {
-      this.cmd("SetAlpha", this.arrayRects[i], 1);
-    }
-    this.cmd("Delete", this.circleObjs[1]);
+      this.cmd("SetText", this.outputRects[outIndex], minValue);
+      this.cmd("Delete", this.swapLabel1);
+      outIndex++;
 
+      if (i > 1) {
+        // Move the last heap element to the root, then push it down.
+        var lastValue = this.arrayData[i];
+        this.cmd(
+          "SetText",
+          this.descriptLabel1,
+          `Moving the last element (${lastValue}) to the root.`
+        );
+        this.cmd(
+          "CreateLabel",
+          this.swapLabel2,
+          lastValue,
+          this.HeapXPositions[i],
+          this.HeapYPositions[i]
+        );
+        this.cmd("SetText", this.circleObjs[i], "");
+        this.cmd("SetText", this.arrayRects[i], "");
+        this.cmd(
+          "Move",
+          this.swapLabel2,
+          this.HeapXPositions[1],
+          this.HeapYPositions[1]
+        );
+        this.cmd("Step");
+        this.arrayData[1] = lastValue;
+        this.arrayData[i] = "";
+        this.cmd("SetText", this.circleObjs[1], lastValue);
+        this.cmd("SetText", this.arrayRects[1], lastValue);
+        this.cmd("Delete", this.swapLabel2);
+        this.cmd("Delete", this.circleObjs[i]);
+        this.cmd("SetAlpha", this.arrayRects[i], 0.2);
+        this.currentHeapSize = i - 1;
+        this.cmd(
+          "SetText",
+          this.descriptLabel1,
+          `Restoring min-heap property by pushing down the new root (${lastValue}) in reduced heap of size ${i - 1}.`
+        );
+        this.cmd("Step");
+        this.pushDown(1);
+      } else {
+        this.arrayData[1] = "";
+        this.cmd("Delete", this.circleObjs[1]);
+        this.cmd("SetAlpha", this.arrayRects[1], 0.2);
+        this.currentHeapSize = 0;
+      }
+    }
+    this.cmd(
+      "SetText",
+      this.descriptLabel1,
+      "Heap Sort complete. The sorted output row is in ascending order."
+    );
     this.cmd("Step");
     this.animationManager.StartNewAnimation(this.commands);
   }
@@ -270,6 +380,7 @@ class HeapSort extends Algorithm {
       this.cmd("SetText", this.arrayRects[i], this.arrayData[i]);
       this.oldData[i] = this.arrayData[i];
     }
+    this.clearOutputRow();
     clearObservationLog();
     displayComment(
       "New random array generated. Click 'Heap Sort' to begin animation."
@@ -294,7 +405,7 @@ class HeapSort extends Algorithm {
       this.descriptLabel1,
       `Processing node at index ${index - 1} (value: ${
         this.arrayData[index]
-      }) to ensure max heap property.`
+      }) to ensure min heap property.`
     );
     this.cmd("Step");
     while (true) {
@@ -309,14 +420,14 @@ class HeapSort extends Algorithm {
         this.cmd("Step");
         this.setIndexHighlight(2 * index, 0);
         this.setIndexHighlight(2 * index + 1, 0);
-        if (this.arrayData[2 * index + 1] > this.arrayData[2 * index]) {
+        if (this.arrayData[2 * index + 1] < this.arrayData[2 * index]) {
           smallestIndex = 2 * index + 1;
           this.cmd(
             "SetText",
             this.descriptLabel1,
             `Right child (${
               this.arrayData[2 * index + 1]
-            }) is larger. Selecting for comparison with parent.`
+            }) is smaller. Selecting for comparison with parent.`
           );
         } else {
           this.cmd(
@@ -324,7 +435,7 @@ class HeapSort extends Algorithm {
             this.descriptLabel1,
             `Left child (${
               this.arrayData[2 * index]
-            }) is larger. Selecting for comparison with parent.`
+            }) is smaller. Selecting for comparison with parent.`
           );
         }
         this.cmd("Step");
@@ -339,11 +450,11 @@ class HeapSort extends Algorithm {
       this.cmd("Step");
       this.setIndexHighlight(index, 0);
       this.setIndexHighlight(smallestIndex, 0);
-      if (this.arrayData[smallestIndex] > this.arrayData[index]) {
+      if (this.arrayData[smallestIndex] < this.arrayData[index]) {
         this.cmd(
           "SetText",
           this.descriptLabel1,
-          `Child (${this.arrayData[smallestIndex]}) > Parent (${this.arrayData[index]}). Swapping to restore heap property.`
+          `Child (${this.arrayData[smallestIndex]}) < Parent (${this.arrayData[index]}). Swapping to restore min-heap property.`
         );
         this.cmd("Step");
         this.swap(smallestIndex, index);
@@ -352,7 +463,7 @@ class HeapSort extends Algorithm {
         this.cmd(
           "SetText",
           this.descriptLabel1,
-          `Parent (${this.arrayData[index]}) ≥ Child (${this.arrayData[smallestIndex]}). Heap property satisfied.`
+          `Parent (${this.arrayData[index]}) ≤ Child (${this.arrayData[smallestIndex]}). Min-heap property satisfied.`
         );
         this.cmd("Step");
         return;
@@ -362,6 +473,7 @@ class HeapSort extends Algorithm {
 
   buildHeap(ignored) {
     this.commands = new Array();
+    this.clearOutputRow();
 
     this.cmd("Step");
     for (var i = 1; i < ARRAY_SIZE; i++) {

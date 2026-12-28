@@ -53,19 +53,19 @@
       "difficulty": "beginner"
     },
     {
-      "question": "4. In a max-heap, which element is obtained when the root is removed?",
+      "question": "4. In a min-heap, which element is obtained when the root is removed?",
       "answers": {
-        "a": "The smallest element",
-        "b": "The largest element",
+        "a": "The largest element",
+        "b": "The smallest element",
         "c": "The median element",
         "d": "An arbitrary element"
       },
       "correctAnswer": "b",
       "explanations": {
-        "a": "Incorrect. The root of a max-heap is not selected according to the minimum value.",
-        "b": "Correct. The maximum element is at the root of a max-heap, so removing the root removes the maximum element.",
+        "a": "Incorrect. The root of a min-heap is not selected according to the maximum value.",
+        "b": "Correct. The minimum element is at the root of a min-heap, so removing the root removes the minimum element.",
         "c": "Incorrect. The heap property does not place the median element at the root.",
-        "d": "Incorrect. The root is determined by the max-heap property rather than being arbitrary."
+        "d": "Incorrect. The root is determined by the min-heap property rather than being arbitrary."
       },
       "difficulty": "intermediate"
     },
@@ -104,19 +104,19 @@
       "difficulty": "intermediate"
     },
     {
-      "question": "7. During repeated root removals in Heap Sort with a max-heap, where is the removed maximum element placed in the array?",
+      "question": "7. During repeated root removals in Heap Sort with a min-heap, where is each removed minimum element placed to obtain ascending order?",
       "answers": {
-        "a": "At the beginning of the array",
-        "b": "At the end of the current unsorted portion",
+        "a": "Back at the root of the heap",
+        "b": "In the next free position of the sorted output, from left to right",
         "c": "At a random position",
-        "d": "In a separate linked list"
+        "d": "In the first position of the output, shifting earlier elements to the right"
       },
       "correctAnswer": "b",
       "explanations": {
-        "a": "Incorrect. Placing each extracted maximum at the beginning would not match the usual in-place Heap Sort arrangement.",
-        "b": "Correct. The extracted maximum is placed at the end of the current unsorted portion, where it remains in its final sorted position.",
+        "a": "Incorrect. The removed element leaves the heap; it is the last element of the heap that moves to the root.",
+        "b": "Correct. The minima are removed in increasing order, so placing each one in the next free output position, from left to right, gives ascending order.",
         "c": "Incorrect. Heap Sort uses a deliberate position for each extracted element rather than a random location.",
-        "d": "Incorrect. The standard in-place procedure does not require a separate linked list."
+        "d": "Incorrect. Putting each new minimum at the front would leave the larger, later elements first, so the result would not be in ascending order."
       },
       "difficulty": "intermediate"
     },

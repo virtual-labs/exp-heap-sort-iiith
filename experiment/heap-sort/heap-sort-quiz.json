@@ -49,18 +49,18 @@
       "difficulty": "beginner"
     },
     {
-      "question": "4. In a max-heap represented as an array, which relationship must hold between a parent and each of its children?",
+      "question": "4. In a min-heap represented as an array, which relationship must hold between a parent and each of its children?",
       "answers": {
-        "a": "Parent is always smaller than both children",
+        "a": "Parent is always greater than both children",
         "b": "Parent and children must always be equal",
-        "c": "Parent is greater than or equal to each child",
+        "c": "Parent is less than or equal to each child",
         "d": "Parent has no ordering relationship with its children"
       },
       "correctAnswer": "c",
       "explanations": {
-        "a": "Incorrect. This relationship describes the opposite ordering from the max-heap property.",
+        "a": "Incorrect. This relationship describes the opposite ordering from the min-heap property.",
         "b": "Incorrect. A heap does not require equal keys among a parent and its children.",
-        "c": "Correct. In a max-heap, each parent key is greater than or equal to the keys of its children.",
+        "c": "Correct. In a min-heap, each parent key is less than or equal to the keys of its children.",
         "d": "Incorrect. The heap property specifically imposes an ordering relationship between parents and children."
       },
       "difficulty": "intermediate"
@@ -83,24 +83,24 @@
       "difficulty": "intermediate"
     },
     {
-      "question": "6. During Heap Sort with a max-heap, why is the root exchanged with the last element of the unsorted portion?",
+      "question": "6. During Heap Sort with a min-heap, why is the last element of the heap moved to the root after the root is extracted?",
       "answers": {
-        "a": "To place the current maximum in its final sorted position",
-        "b": "To make the root the minimum element",
+        "a": "To keep the tree complete, so the heap can be restored by pushing the new root down",
+        "b": "To make the root the maximum element",
         "c": "To increase the heap size",
-        "d": "To avoid using heapify"
+        "d": "To avoid restoring the heap property"
       },
       "correctAnswer": "a",
       "explanations": {
-        "a": "Correct. The root contains the maximum element, so exchanging it with the last unsorted position places that element where it belongs in ascending order.",
-        "b": "Incorrect. The exchange does not change the max-heap into a min-heap.",
-        "c": "Incorrect. The exchange removes one position from the active heap rather than increasing its size.",
-        "d": "Incorrect. The exchange is followed by restoring the heap property when necessary."
+        "a": "Correct. Moving the last element fills the empty root while keeping the tree complete; pushing it down then restores the min-heap property.",
+        "b": "Incorrect. The move does not change the min-heap into a max-heap.",
+        "c": "Incorrect. The heap loses one element with each extraction rather than growing.",
+        "d": "Incorrect. The moved element is usually out of order, so the heap property must be restored afterwards."
       },
       "difficulty": "intermediate"
     },
     {
-      "question": "7. What is the space complexity of an in-place implementation of Heap Sort, excluding the input array?",
+      "question": "7. This experiment's min-heap Heap Sort places each extracted element in a separate output array. What is the auxiliary space complexity of the in-place version that uses a max-heap, excluding the input array?",
       "answers": {
         "a": "$O(n)$",
         "b": "$O(n\\log n)$",
@@ -109,27 +109,27 @@
       },
       "correctAnswer": "d",
       "explanations": {
-        "a": "Incorrect. An in-place implementation does not require a separate array proportional to $n$.",
+        "a": "Incorrect. The in-place version places each extracted maximum at the end of the same array, so it does not need a separate array proportional to $n$.",
         "b": "Incorrect. The sorting process does not allocate $O(n\\log n)$ additional storage.",
-        "c": "Incorrect. Although the heap has logarithmic height, the standard in-place Heap Sort does not need $O(\\log n)$ auxiliary storage for the iterative heap operations.",
-        "d": "Correct. In-place Heap Sort uses $O(1)$ auxiliary space when the implementation uses iterative heap adjustments."
+        "c": "Incorrect. Although the heap has logarithmic height, the in-place Heap Sort does not need $O(\\log n)$ auxiliary storage for the iterative heap operations.",
+        "d": "Correct. In-place Heap Sort with a max-heap uses $O(1)$ auxiliary space when heap adjustments are iterative, whereas the output-array version used in this experiment needs $O(n)$ extra space."
       },
       "difficulty": "advanced"
     },
     {
-      "question": "8. Which sequence of steps best describes Heap Sort using a max-heap for ascending order?",
+      "question": "8. Which sequence of steps best describes Heap Sort using a min-heap for ascending order, as in this experiment?",
       "answers": {
-        "a": "Build a max-heap, repeatedly move the root to the end of the unsorted portion, reduce the heap size, and restore the heap property",
-        "b": "Build a min-heap and repeatedly move the root to the beginning without restoring the heap",
+        "a": "Build a min-heap, then repeatedly move the root to the next output position, move the last element to the root and restore the heap property",
+        "b": "Build a max-heap and repeatedly move the root to the beginning without restoring the heap",
         "c": "Repeatedly find the minimum by scanning the entire array and place it at the end",
-        "d": "Build a max-heap once and leave the array unchanged after construction"
+        "d": "Build a min-heap once and read its array from left to right"
       },
       "correctAnswer": "a",
       "explanations": {
-        "a": "Correct. These steps describe the standard in-place Heap Sort process for producing ascending order.",
-        "b": "Incorrect. This sequence does not describe the standard max-heap-based procedure for ascending Heap Sort.",
+        "a": "Correct. These steps extract the elements in increasing order and keep the remaining elements a valid min-heap after each removal.",
+        "b": "Incorrect. This sequence does not describe a min-heap procedure, and skipping the restoration would break the heap.",
         "c": "Incorrect. Repeated full-array scans describe a different selection-based approach rather than Heap Sort.",
-        "d": "Incorrect. Building the heap is only the initial phase; further extraction and restoration steps are required to sort the array."
+        "d": "Incorrect. A min-heap is only partially ordered, so its array read from left to right is generally not sorted; extraction and restoration steps are required."
       },
       "difficulty": "advanced"
     },

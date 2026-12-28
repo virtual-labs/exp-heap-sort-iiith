@@ -4,7 +4,7 @@
     {
       "question": "1. Which of the following arrays represents a valid min-heap after the insert-heap step is performed?",
       "answers": {
-        "a": "[1, 4, 3, 9, 2, 8, 6, 7]",
+        "a": "[1, 2, 3, 7, 4, 8, 6, 9]",
         "b": "[2, 3, 9, 1, 6, 7, 4]",
         "c": "[4, 1, 3, 9, 2, 8, 6, 7]",
         "d": "[1, 9, 4, 2, 3, 8, 6, 7]"

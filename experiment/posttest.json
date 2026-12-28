@@ -36,7 +36,7 @@
       "difficulty": "advanced"
     },
     {
-      "question": "3. In a max-heap, the element with the greatest key is always in which node?",
+      "question": "3. In a min-heap, the element with the smallest key is always in which node?",
       "answers": {
         "a": "Leaf node",
         "b": "First node of left subtree",
@@ -45,10 +45,10 @@
       },
       "correctAnswer": "c",
       "explanations": {
-        "a": "Incorrect. A leaf is not required to contain the greatest key in a max-heap.",
-        "b": "Incorrect. The first node of the left subtree is not guaranteed to contain the greatest key.",
-        "c": "Correct. By the max-heap property, the root contains the greatest key.",
-        "d": "Incorrect. The first node of the right subtree is not guaranteed to contain the greatest key."
+        "a": "Incorrect. A leaf is not required to contain the smallest key in a min-heap.",
+        "b": "Incorrect. The first node of the left subtree is not guaranteed to contain the smallest key.",
+        "c": "Correct. By the min-heap property, the root contains the smallest key.",
+        "d": "Incorrect. The first node of the right subtree is not guaranteed to contain the smallest key."
       },
       "difficulty": "beginner"
     },
@@ -107,32 +107,32 @@
       "question": "7. Which of the following statements about Heap Sort is correct?",
       "answers": {
         "a": "Heap Sort always requires $O(n^2)$ time",
-        "b": "Heap Sort can be implemented in-place with $O(1)$ auxiliary space",
-        "c": "Heap Sort requires a second array of size $n$",
+        "b": "Heap Sort can be implemented in-place with $O(1)$ auxiliary space by using a max-heap",
+        "c": "Heap Sort always requires a second array of size $n$",
         "d": "Heap Sort is stable in its standard in-place implementation"
       },
       "correctAnswer": "b",
       "explanations": {
         "a": "Incorrect. Heap Sort has a tighter worst-case bound than quadratic time.",
-        "b": "Correct. Heap Sort can be performed in-place using constant auxiliary space, apart from the input array.",
-        "c": "Incorrect. A standard in-place implementation does not require a second array of size $n$.",
+        "b": "Correct. With a max-heap, each extracted maximum is placed at the end of the same array, so Heap Sort can run in-place with constant auxiliary space, apart from the input array.",
+        "c": "Incorrect. The min-heap version in this experiment uses a separate output array, but not every implementation of Heap Sort needs one.",
         "d": "Incorrect. Standard Heap Sort is generally not stable because equal-key elements can change their relative order."
       },
       "difficulty": "intermediate"
     },
     {
-      "question": "8. For ascending-order Heap Sort, why is a max-heap commonly used?",
+      "question": "8. In this experiment, Heap Sort uses a min-heap to sort in ascending order. Why does this work?",
       "answers": {
-        "a": "Because the maximum element can be placed at the end of the unsorted portion after each extraction",
-        "b": "Because a max-heap automatically sorts the array without extraction",
-        "c": "Because a max-heap always contains the minimum element at the root",
-        "d": "Because max-heaps require no comparisons during sorting"
+        "a": "Because each extraction removes the smallest remaining element, so the elements come out in increasing order",
+        "b": "Because a min-heap automatically sorts the array without extraction",
+        "c": "Because a min-heap always contains the maximum element at the root",
+        "d": "Because min-heaps require no comparisons during sorting"
       },
       "correctAnswer": "a",
       "explanations": {
-        "a": "Correct. The maximum element is available at the root and can be moved to the end of the active unsorted portion, building the sorted suffix.",
-        "b": "Incorrect. Constructing the heap alone does not finish the sorting process.",
-        "c": "Incorrect. This statement describes the root property of a min-heap, not a max-heap.",
+        "a": "Correct. The root of a min-heap is always the smallest remaining element, so repeatedly extracting it into the next output position builds the sorted order from the smallest element upward.",
+        "b": "Incorrect. A min-heap is only partially ordered, so building it does not finish the sorting process.",
+        "c": "Incorrect. This statement describes the root property of a max-heap, not a min-heap.",
         "d": "Incorrect. Heap construction and restoration depend on comparisons between keys."
       },
       "difficulty": "advanced"
