@@ -25,6 +25,12 @@
 // or implied, of the University of San Francisco
 
 function displayComment(text) {
+  // The animation library also sends cell values (numbers, "-INF") and an empty
+  // status text when an animation ends; ignore them so messages stay visible.
+  var t = text === undefined || text === null ? "" : String(text).trim();
+  if (t === "" || /^-?\d+(\.\d+)?$/.test(t) || /^-?INF$/i.test(t)) {
+    return;
+  }
   $("#nextcomment").html(text);
 }
 
@@ -78,7 +84,40 @@ class Heap extends Algorithm {
     this.finalDoneButton = document.getElementById("heap-prac-final-done-btn");
     this.finalDoneButton.onclick = this.finalDoneCallback.bind(this);
     this.finalDoneButton.disabled = true; // Initially disabled
+    this.swapButton.disabled = true; // Nothing to swap until an element is inserted
     this.nextStepButton.disabled = true; // Initially disabled
+    // After each click, keep every button disabled while the animation runs
+    // (clicks during an animation broke it); see holdButtonsDuringAnimation.
+    var self = this;
+    this.allButtons().forEach(function (button) {
+      var handler = button.onclick;
+      button.onclick = function (event) {
+        handler(event);
+        self.holdButtonsDuringAnimation();
+      };
+    });
+  }
+
+  allButtons() {
+    return [
+      this.insertButton,
+      this.swapButton,
+      this.nextStepButton,
+      this.resetButton,
+      this.finalDoneButton,
+    ];
+  }
+
+  // Remember the button states the click handler chose, disable all buttons
+  // while the animation runs, and restore them in enableUI when it ends.
+  holdButtonsDuringAnimation() {
+    if (!this.animationManager.currentlyAnimating) return;
+    this.heldButtonStates = this.allButtons().map(function (button) {
+      return button.disabled;
+    });
+    this.allButtons().forEach(function (button) {
+      button.disabled = true;
+    });
   }
 
   createArray() {
@@ -112,8 +151,8 @@ class Heap extends Algorithm {
       );
       this.cmd("SetForegroundColor", this.arrayLabels[i], "#0000FF");
     }
-    // Show a max-heap sentinel in the UI at start.
-    this.cmd("SetText", this.arrayRects[0], "INF");
+    // Show a min-heap sentinel in the UI at start.
+    this.cmd("SetText", this.arrayRects[0], "-INF");
     this.swapLabel1 = this.nextIndex++;
     this.swapLabel2 = this.nextIndex++;
     this.swapLabel3 = this.nextIndex++;
@@ -141,10 +180,10 @@ class Heap extends Algorithm {
     this.insertButton.disabled = true;
     this.swapButton.disabled = true;
     this.nextStepButton.disabled = true;
-    this.resetButton.disabled = false;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
     this.finalDoneButton.disabled = false;
     displayComment(
-      "The heap is complete. The max heap is full. Please click Reset to start over.",
+      "The heap is complete. The min heap is full. Please click Reset to start over.",
     );
   }
 
@@ -162,11 +201,8 @@ class Heap extends Algorithm {
     this.updateButtonsAfterInsertion();
     this.holdingIndex = this.currentHeapSize;
     this.logState("insertCallback:afterInsert");
-    // If heap is now full after insertion, show message and disable buttons
-    if (this.currentHeapSize >= ARRAY_SIZE - 1) {
-      //console.log("[practice_insert] heap full after insert");
-      this.setHeapFullState();
-    }
+    // When this insertion fills the heap, the "heap full" state is shown after
+    // Next (nextStepCallback), so the new element can still be swapped up.
   }
 
   // Next step button logic (confirm step, e.g., after swap or no swap)
@@ -196,7 +232,7 @@ class Heap extends Algorithm {
     const parentIndex = Math.floor(this.holdingIndex / 2);
     const parentValue = Number(this.arrayData[parentIndex]);
 
-    if (currentValue > parentValue) {
+    if (currentValue < parentValue) {
       //console.log(
       //  "[practice_insert] swap allowed",
       //  currentValue,
@@ -209,12 +245,12 @@ class Heap extends Algorithm {
 
       if (
         this.holdingIndex > 1 &&
-        Number(this.arrayData[this.holdingIndex]) >
+        Number(this.arrayData[this.holdingIndex]) <
           Number(this.arrayData[Math.floor(this.holdingIndex / 2)])
       ) {
         //console.log("[practice_insert] more swaps needed");
         document.getElementById("nextcomment").innerHTML =
-          "Good swap! The value still violates the max-heap property. Click Swap again.";
+          "Good swap! The value still violates the min-heap property. Click Swap again.";
         this.swapButton.disabled = false;
         this.nextStepButton.disabled = true;
       } else {
@@ -268,7 +304,7 @@ class Heap extends Algorithm {
   checkHeapProperty() {
     for (let i = 2; i <= this.currentHeapSize; i++) {
       if (
-        Number(this.arrayData[i]) > Number(this.arrayData[Math.floor(i / 2)])
+        Number(this.arrayData[i]) < Number(this.arrayData[Math.floor(i / 2)])
       ) {
         return false;
       }
@@ -288,7 +324,7 @@ class Heap extends Algorithm {
     this.insertButton.disabled = false;
     this.swapButton.disabled = false;
     this.nextStepButton.disabled = false;
-    this.resetButton.disabled = false;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
     this.finalDoneButton.disabled = false;
   }
 
@@ -299,7 +335,7 @@ class Heap extends Algorithm {
     this.swapButton.disabled = false;
     this.nextStepButton.disabled = false;
     this.finalDoneButton.disabled = false;
-    this.resetButton.disabled = false;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
   }
 
   // Update button states after a step is confirmed (Next)
@@ -313,7 +349,7 @@ class Heap extends Algorithm {
       this.nextStepButton.disabled = true;
       this.finalDoneButton.disabled = false;
     }
-    this.resetButton.disabled = false;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
   }
 
   reset() {
@@ -410,7 +446,6 @@ class Heap extends Algorithm {
       "Inserting Element: " + insertedValue,
     );
     this.cmd("Step");
-    this.cmd("SetText", this.descriptLabel1, "Inserting Element: ");
     this.currentHeapSize++;
     this.arrayData[this.currentHeapSize] = insertedValue;
     this.cmd(
@@ -455,7 +490,7 @@ class Heap extends Algorithm {
 
     if (
       currentIndex > 1 &&
-      Number(this.arrayData[currentIndex]) > Number(this.arrayData[parentIndex])
+      Number(this.arrayData[currentIndex]) < Number(this.arrayData[parentIndex])
     ) {
       this.setIndexHighlight(parentIndex, 1);
       this.swap(currentIndex, parentIndex);
@@ -482,7 +517,7 @@ class Heap extends Algorithm {
       this.cmd("SetText", this.arrayRects[this.currentHeapSize], "");
       this.currentHeapSize--;
     }
-    this.cmd("SetText", this.arrayRects[0], "INF");
+    this.cmd("SetText", this.arrayRects[0], "-INF");
     return this.commands;
   }
 
@@ -494,8 +529,11 @@ class Heap extends Algorithm {
       !this.finalDoneButton
     )
       return;
+    // Reset during an animation deleted objects the animation still used.
+    this.resetButton.disabled = true;
     if (this.currentHeapSize >= ARRAY_SIZE - 1) {
       this.setHeapFullState();
+      this.resetButton.disabled = true;
       return;
     }
     this.insertButton.disabled = true;
@@ -511,7 +549,18 @@ class Heap extends Algorithm {
       !this.finalDoneButton
     )
       return;
-    if (this.currentHeapSize >= ARRAY_SIZE - 1) {
+    if (this.animationManager.currentlyAnimating) return; // wait for the animation to end
+    if (this.heldButtonStates) {
+      var held = this.heldButtonStates;
+      this.heldButtonStates = null;
+      this.allButtons().forEach(function (button, i) {
+        button.disabled = held[i];
+      });
+    }
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
+    // Show the "heap full" state only after the last insertion is finished,
+    // so the 15th element can still be swapped into place.
+    if (this.currentHeapSize >= ARRAY_SIZE - 1 && this.questionState == 0) {
       this.setHeapFullState();
       return;
     }

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 1200 340" width="1200" height="340" font-family="Arial, Helvetica, sans-serif">
+<title>Rebuilding a Min Heap after Extract Min</title>
+<rect x="0" y="-10" width="1200" height="340" fill="#ffffff"/>
+<text x="600.0" y="20" text-anchor="middle" font-size="18" font-weight="bold" fill="#2a9fd6">Rebuilding a Min Heap after Extract Min</text>
+<line x1="150" y1="70" x2="80" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="150" y1="70" x2="220" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="80" y1="140" x2="45" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="80" y1="140" x2="115" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="220" y1="140" x2="185" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="220" y1="140" x2="255" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<circle cx="150" cy="70" r="20" fill="#dcedc8" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="150" y="75" text-anchor="middle" font-size="15" fill="#333">2</text>
+<circle cx="80" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="80" y="145" text-anchor="middle" font-size="15" fill="#333">4</text>
+<circle cx="220" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="220" y="145" text-anchor="middle" font-size="15" fill="#333">3</text>
+<circle cx="45" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="45" y="215" text-anchor="middle" font-size="15" fill="#333">8</text>
+<circle cx="115" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="115" y="215" text-anchor="middle" font-size="15" fill="#333">6</text>
+<circle cx="185" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="185" y="215" text-anchor="middle" font-size="15" fill="#333">5</text>
+<circle cx="255" cy="210" r="20" fill="#dcedc8" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="255" y="215" text-anchor="middle" font-size="15" fill="#333">7</text>
+<rect x="31" y="250" width="34" height="30" fill="#fff" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="48.0" y="270" text-anchor="middle" font-size="14" fill="#333">2</text>
+<text x="48.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">1</text>
+<rect x="65" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="82.0" y="270" text-anchor="middle" font-size="14" fill="#333">4</text>
+<text x="82.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">2</text>
+<rect x="99" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="116.0" y="270" text-anchor="middle" font-size="14" fill="#333">3</text>
+<text x="116.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">3</text>
+<rect x="133" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="150.0" y="270" text-anchor="middle" font-size="14" fill="#333">8</text>
+<text x="150.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">4</text>
+<rect x="167" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="184.0" y="270" text-anchor="middle" font-size="14" fill="#333">6</text>
+<text x="184.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">5</text>
+<rect x="201" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="218.0" y="270" text-anchor="middle" font-size="14" fill="#333">5</text>
+<text x="218.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">6</text>
+<rect x="235" y="250" width="34" height="30" fill="#fff" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="252.0" y="270" text-anchor="middle" font-size="14" fill="#333">7</text>
+<text x="252.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">7</text>
+<text x="150" y="318" text-anchor="middle" font-size="14" fill="#2a9fd6"><tspan font-weight="bold">Step 1:</tspan> remove root 2; last element is 7</text>
+<line x1="450" y1="70" x2="380" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="450" y1="70" x2="520" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="380" y1="140" x2="345" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="380" y1="140" x2="415" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="520" y1="140" x2="485" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<circle cx="450" cy="70" r="20" fill="#dcedc8" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="450" y="75" text-anchor="middle" font-size="15" fill="#333">7</text>
+<circle cx="380" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="380" y="145" text-anchor="middle" font-size="15" fill="#333">4</text>
+<circle cx="520" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="520" y="145" text-anchor="middle" font-size="15" fill="#333">3</text>
+<circle cx="345" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="345" y="215" text-anchor="middle" font-size="15" fill="#333">8</text>
+<circle cx="415" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="415" y="215" text-anchor="middle" font-size="15" fill="#333">6</text>
+<circle cx="485" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="485" y="215" text-anchor="middle" font-size="15" fill="#333">5</text>
+<text x="312" y="58" font-size="13" fill="#d0021b">Extracted: 2</text>
+<rect x="331" y="250" width="34" height="30" fill="#fff" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="348.0" y="270" text-anchor="middle" font-size="14" fill="#333">7</text>
+<text x="348.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">1</text>
+<rect x="365" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="382.0" y="270" text-anchor="middle" font-size="14" fill="#333">4</text>
+<text x="382.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">2</text>
+<rect x="399" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="416.0" y="270" text-anchor="middle" font-size="14" fill="#333">3</text>
+<text x="416.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">3</text>
+<rect x="433" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="450.0" y="270" text-anchor="middle" font-size="14" fill="#333">8</text>
+<text x="450.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">4</text>
+<rect x="467" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="484.0" y="270" text-anchor="middle" font-size="14" fill="#333">6</text>
+<text x="484.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">5</text>
+<rect x="501" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="518.0" y="270" text-anchor="middle" font-size="14" fill="#333">5</text>
+<text x="518.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">6</text>
+<rect x="535" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="552.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">7</text>
+<text x="450" y="318" text-anchor="middle" font-size="14" fill="#2a9fd6"><tspan font-weight="bold">Step 2:</tspan> 7 moved to root; smaller child 3</text>
+<line x1="750" y1="70" x2="680" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="750" y1="70" x2="820" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="680" y1="140" x2="645" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="680" y1="140" x2="715" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="820" y1="140" x2="785" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<circle cx="750" cy="70" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="750" y="75" text-anchor="middle" font-size="15" fill="#333">3</text>
+<circle cx="680" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="680" y="145" text-anchor="middle" font-size="15" fill="#333">4</text>
+<circle cx="820" cy="140" r="20" fill="#dcedc8" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="820" y="145" text-anchor="middle" font-size="15" fill="#333">7</text>
+<circle cx="645" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="645" y="215" text-anchor="middle" font-size="15" fill="#333">8</text>
+<circle cx="715" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="715" y="215" text-anchor="middle" font-size="15" fill="#333">6</text>
+<circle cx="785" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="785" y="215" text-anchor="middle" font-size="15" fill="#333">5</text>
+<text x="612" y="58" font-size="13" fill="#d0021b">Extracted: 2</text>
+<rect x="631" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="648.0" y="270" text-anchor="middle" font-size="14" fill="#333">3</text>
+<text x="648.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">1</text>
+<rect x="665" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="682.0" y="270" text-anchor="middle" font-size="14" fill="#333">4</text>
+<text x="682.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">2</text>
+<rect x="699" y="250" width="34" height="30" fill="#fff" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="716.0" y="270" text-anchor="middle" font-size="14" fill="#333">7</text>
+<text x="716.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">3</text>
+<rect x="733" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="750.0" y="270" text-anchor="middle" font-size="14" fill="#333">8</text>
+<text x="750.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">4</text>
+<rect x="767" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="784.0" y="270" text-anchor="middle" font-size="14" fill="#333">6</text>
+<text x="784.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">5</text>
+<rect x="801" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="818.0" y="270" text-anchor="middle" font-size="14" fill="#333">5</text>
+<text x="818.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">6</text>
+<rect x="835" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="852.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">7</text>
+<text x="750" y="318" text-anchor="middle" font-size="14" fill="#2a9fd6"><tspan font-weight="bold">Step 3:</tspan> swap 7 and 3; 7 &gt; child 5</text>
+<line x1="1050" y1="70" x2="980" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="1050" y1="70" x2="1120" y2="140" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="980" y1="140" x2="945" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="980" y1="140" x2="1015" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<line x1="1120" y1="140" x2="1085" y2="210" stroke="#9e9e9e" stroke-width="1.5"/>
+<circle cx="1050" cy="70" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="1050" y="75" text-anchor="middle" font-size="15" fill="#333">3</text>
+<circle cx="980" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="980" y="145" text-anchor="middle" font-size="15" fill="#333">4</text>
+<circle cx="1120" cy="140" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="1120" y="145" text-anchor="middle" font-size="15" fill="#333">5</text>
+<circle cx="945" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="945" y="215" text-anchor="middle" font-size="15" fill="#333">8</text>
+<circle cx="1015" cy="210" r="20" fill="#ffffff" stroke="#2a9fd6" stroke-width="2.5"/>
+<text x="1015" y="215" text-anchor="middle" font-size="15" fill="#333">6</text>
+<circle cx="1085" cy="210" r="20" fill="#dcedc8" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="1085" y="215" text-anchor="middle" font-size="15" fill="#333">7</text>
+<text x="912" y="58" font-size="13" fill="#d0021b">Extracted: 2</text>
+<rect x="931" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="948.0" y="270" text-anchor="middle" font-size="14" fill="#333">3</text>
+<text x="948.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">1</text>
+<rect x="965" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="982.0" y="270" text-anchor="middle" font-size="14" fill="#333">4</text>
+<text x="982.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">2</text>
+<rect x="999" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1016.0" y="270" text-anchor="middle" font-size="14" fill="#333">5</text>
+<text x="1016.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">3</text>
+<rect x="1033" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1050.0" y="270" text-anchor="middle" font-size="14" fill="#333">8</text>
+<text x="1050.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">4</text>
+<rect x="1067" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1084.0" y="270" text-anchor="middle" font-size="14" fill="#333">6</text>
+<text x="1084.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">5</text>
+<rect x="1101" y="250" width="34" height="30" fill="#fff" stroke="#8bc34a" stroke-width="2.5"/>
+<text x="1118.0" y="270" text-anchor="middle" font-size="14" fill="#333">7</text>
+<text x="1118.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">6</text>
+<rect x="1135" y="250" width="34" height="30" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1152.0" y="295" text-anchor="middle" font-size="12" fill="#d0021b">7</text>
+<text x="1050" y="318" text-anchor="middle" font-size="14" fill="#2a9fd6"><tspan font-weight="bold">Step 4:</tspan> swap 7 and 5; heap restored</text>
+</svg>

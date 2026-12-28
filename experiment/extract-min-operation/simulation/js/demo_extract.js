@@ -26,6 +26,12 @@
 
 function displayComment(text)
 {
+	// The animation library also sends cell values (numbers, "-INF") and an empty
+	// status text when an animation ends; ignore them so messages stay visible.
+	var t = text === undefined || text === null ? "" : String(text).trim();
+	if (t === "" || /^-?\d+(\.\d+)?$/.test(t) || /^-?INF$/i.test(t)) {
+		return;
+	}
 	$('#nextcomment').html(text);
 }
 

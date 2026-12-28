@@ -4,7 +4,7 @@
   "problems": [
     {
       "problem name": "Heap Sort Simplified",
-      "description": "Implement a simplified heap sort algorithm to sort the given input list of numbers. Build a max heap from the array, then repeatedly extract the maximum element and place it at the end to sort in ascending order. Example: [64,66,20,49,11,79,21,20,99] should become [11,20,20,21,49,64,66,79,99]. Only JavaScript is allowed.",
+      "description": "Implement a simplified heap sort algorithm to sort the given input list of numbers. Build a min heap from the array, then repeatedly extract the minimum element (the root), place it in the next position of the output array and restore the heap, to sort in ascending order. Example: [64,66,20,49,11,79,21,20,99] should become [11,20,20,21,49,64,66,79,99]. Only JavaScript is allowed.",
       "inputs": [[64, 66, 20, 49, 11, 79, 21, 20, 99]],
       "expected": [11, 20, 20, 21, 49, 64, 66, 79, 99],
       "inputs description": "Input consists of an array of unsorted numbers. It may be of arbitrary length.",

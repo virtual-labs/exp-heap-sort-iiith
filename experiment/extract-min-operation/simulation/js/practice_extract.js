@@ -26,6 +26,12 @@
 
 function displayComment(text)
 {
+	// The animation library also sends cell values (numbers, "-INF") and an empty
+	// status text when an animation ends; ignore them so messages stay visible.
+	var t = text === undefined || text === null ? "" : String(text).trim();
+	if (t === "" || /^-?\d+(\.\d+)?$/.test(t) || /^-?INF$/i.test(t)) {
+		return;
+	}
 	$('#nextcomment').html(text);
 }
 
@@ -117,6 +123,7 @@ class Heap extends Algorithm {
   
   	clearCallback(event) {
   		this.commands = new Array();
+  		this.questionState = 0; // Reset also ends an extraction in progress
   		this.implementAction(this.clear.bind(this), "");
   	}
   
@@ -188,12 +195,14 @@ class Heap extends Algorithm {
   
   	siftDownLeft() {
   		this.commands = new Array();
-  		if (this.holdingIndex * 2 + 1 > this.currentHeapSize) {
-  			this.getElementById('nextcomment').innerHTML = "There is no left child to swap with.";
-  			return;
+  		// A left child exists when 2h <= heap size; the right child may be missing.
+  		if (this.holdingIndex * 2 > this.currentHeapSize) {
+  			document.getElementById('nextcomment').innerHTML = "There is no left child to swap with.";
+  			return this.commands;
   		}
   		if (this.arrayData[this.holdingIndex] > this.arrayData[2 * this.holdingIndex] && 
-  				this.arrayData[2 * this.holdingIndex] <= this.arrayData[2 * this.holdingIndex + 1]) {
+  				(this.holdingIndex * 2 + 1 > this.currentHeapSize ||
+  				this.arrayData[2 * this.holdingIndex] <= this.arrayData[2 * this.holdingIndex + 1])) {
   			this.setIndexHighlight(2 * this.holdingIndex, 1);
   			this.swap(2 * this.holdingIndex, this.holdingIndex);
   			this.setIndexHighlight(this.holdingIndex, 0);
@@ -208,8 +217,8 @@ class Heap extends Algorithm {
   	siftDownRight() {
   		this.commands = new Array();
   		if (this.holdingIndex * 2 + 1 > this.currentHeapSize) {
-  			this.getElementById('nextcomment').innerHTML = "There is no right child to swap with.";
-  			return;
+  			document.getElementById('nextcomment').innerHTML = "There is no right child to swap with.";
+  			return this.commands;
   		}
   		if (this.arrayData[this.holdingIndex] > this.arrayData[2 * this.holdingIndex + 1] && 
   				this.arrayData[2 * this.holdingIndex + 1] <= this.arrayData[2 * this.holdingIndex]) {
@@ -355,20 +364,27 @@ class Heap extends Algorithm {
   		this.populateButton = true;
   	}
   
+  	// While an animation runs, every button is disabled (clicking Populate or
+  	// Start Extract mid-animation broke the animation).
+  	disableUI(event) {
+  		this.swaplButton.disabled = true;
+  		this.swaprButton.disabled = true;
+  		this.extractButton.disabled = true;
+  		this.doneButton.disabled = true;
+  		this.populateButton.disabled = true;
+  		this.resetButton.disabled = true;
+  	}
+  	// During an extraction (questionState 1) only the swap buttons, Next and
+  	// Reset are available; otherwise Populate and Reset, and Start Extract
+  	// only when the heap is not empty.
   	enableUI(event) {
-  		if (this.questionState === 1) {
-  			this.swaplButton.disabled = false;
-  			this.swaprButton.disabled = false;
-  			this.extractButton.disabled = true;
-  			this.doneButton.disabled = false;
-  			this.populateButton = true;
-  		} else if (this.questionState === 0) {
-  			this.swaplButton.disabled = true;
-  			this.swaprButton.disabled = true;
-  			this.extractButton.disabled = false;
-  			this.doneButton.disabled = true;
-  			this.populateButton = true;
-  		}
+  		var extracting = this.questionState === 1;
+  		this.swaplButton.disabled = !extracting;
+  		this.swaprButton.disabled = !extracting;
+  		this.doneButton.disabled = !extracting;
+  		this.extractButton.disabled = extracting || this.currentHeapSize <= 0;
+  		this.populateButton.disabled = extracting;
+  		this.resetButton.disabled = false;
   	}
   }
   

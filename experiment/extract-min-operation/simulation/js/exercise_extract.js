@@ -35,6 +35,12 @@ const ARRAY_LABEL_Y_POS = 70;
 
 function displayComment(text)
 {
+	// The animation library also sends cell values (numbers, "-INF") and an empty
+	// status text when an animation ends; ignore them so messages stay visible.
+	var t = text === undefined || text === null ? "" : String(text).trim();
+	if (t === "" || /^-?\d+(\.\d+)?$/.test(t) || /^-?INF$/i.test(t)) {
+		return;
+	}
 	$('#nextcomment').html(text);
 }
 
@@ -123,6 +129,7 @@ class Heap extends Algorithm {
   
   	clearCallback(event) {
   		this.commands = new Array();
+  		this.questionState = 0; // Reset also ends an extraction in progress
   		this.implementAction(this.clear.bind(this), "");
   	}
   
@@ -194,33 +201,39 @@ class Heap extends Algorithm {
   
   	siftDownLeft() {
   		this.commands = new Array();
-  		if (this.holdingIndex * 2 + 1 > this.currentHeapSize) return;
+  		// A left child exists when 2h <= heap size; the right child may be missing.
+  		if (this.holdingIndex * 2 > this.currentHeapSize) return this.commands;
+  
+  		// Judge this swap before making it: the left child must be smaller than
+  		// the parent and no larger than the right child (if there is one).
+  		if (!(this.arrayData[this.holdingIndex] > this.arrayData[2 * this.holdingIndex] && 
+  				(this.holdingIndex * 2 + 1 > this.currentHeapSize ||
+  				this.arrayData[2 * this.holdingIndex] <= this.arrayData[2 * this.holdingIndex + 1]))) {
+  			this.correctAnswer = false;
+  		}
   
   		this.setIndexHighlight(2 * this.holdingIndex, 1);
   		this.swap(2 * this.holdingIndex, this.holdingIndex);
   		this.setIndexHighlight(this.holdingIndex, 0);
   		this.holdingIndex = 2 * this.holdingIndex;
-  
-  		if (!(this.arrayData[this.holdingIndex] > this.arrayData[2 * this.holdingIndex] && 
-  				this.arrayData[2 * this.holdingIndex] <= this.arrayData[2 * this.holdingIndex + 1])) {
-  			this.correctAnswer = false;
-  		}
   		return this.commands;
   	}
   
   	siftDownRight() {
   		this.commands = new Array();
-  		if (this.holdingIndex * 2 + 1 > this.currentHeapSize) return;
+  		if (this.holdingIndex * 2 + 1 > this.currentHeapSize) return this.commands;
+  
+  		// Judge this swap before making it: the right child must be smaller than
+  		// the parent and no larger than the left child.
+  		if (!(this.arrayData[this.holdingIndex] > this.arrayData[2 * this.holdingIndex + 1] && 
+  				this.arrayData[2 * this.holdingIndex + 1] <= this.arrayData[2 * this.holdingIndex])) {
+  			this.correctAnswer = false;
+  		}
   
   		this.setIndexHighlight(2 * this.holdingIndex + 1, 1);
   		this.swap(2 * this.holdingIndex + 1, this.holdingIndex);
   		this.setIndexHighlight(this.holdingIndex, 0);
   		this.holdingIndex = 2 * this.holdingIndex + 1;
-  
-  		if (!(this.arrayData[this.holdingIndex] > this.arrayData[2 * this.holdingIndex + 1] && 
-  				this.arrayData[2 * this.holdingIndex + 1] <= this.arrayData[2 * this.holdingIndex])) {
-  			this.correctAnswer = false;
-  		}
   		return this.commands;
   	}
   
@@ -353,28 +366,28 @@ class Heap extends Algorithm {
   	}
   
   
+  
+  	// While an animation runs, every button is disabled (clicking Populate or
+  	// Start Extract mid-animation broke the animation).
   	disableUI(event) {
   		this.swaplButton.disabled = true;
   		this.swaprButton.disabled = true;
   		this.extractButton.disabled = true;
   		this.doneButton.disabled = true;
-  		this.populateButton = true;
+  		this.populateButton.disabled = true;
+  		this.resetButton.disabled = true;
   	}
-  
+  	// During an extraction (questionState 1) only the swap buttons, Next and
+  	// Reset are available; otherwise Populate and Reset, and Start Extract
+  	// only when the heap is not empty.
   	enableUI(event) {
-  		if (this.questionState === 1) {
-  			this.swaplButton.disabled = false;
-  			this.swaprButton.disabled = false;
-  			this.extractButton.disabled = true;
-  			this.doneButton.disabled = false;
-  			this.populateButton = true;
-  		} else if (this.questionState === 0) {
-  			this.swaplButton.disabled = true;
-  			this.swaprButton.disabled = true;
-  			this.extractButton.disabled = false;
-  			this.doneButton.disabled = true;
-  			this.populateButton = true;
-  		}
+  		var extracting = this.questionState === 1;
+  		this.swaplButton.disabled = !extracting;
+  		this.swaprButton.disabled = !extracting;
+  		this.doneButton.disabled = !extracting;
+  		this.extractButton.disabled = extracting || this.currentHeapSize <= 0;
+  		this.populateButton.disabled = extracting;
+  		this.resetButton.disabled = false;
   	}
   }
   
