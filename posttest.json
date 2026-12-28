@@ -1,0 +1,158 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "1. Which of the following sorting algorithms, in its typical implementation, gives the best performance when applied to an array that is sorted or almost sorted (with at most 1 or 2 elements misplaced)?",
+      "answers": {
+        "a": "Quick Sort",
+        "b": "Heap Sort",
+        "c": "Merge Sort",
+        "d": "Insertion Sort"
+      },
+      "correctAnswer": "d",
+      "explanations": {
+        "a": "Incorrect. Quick Sort does not specifically exploit the fact that only a small number of elements are misplaced, and its performance depends on the partitioning strategy.",
+        "b": "Incorrect. Heap Sort does not generally take advantage of an already sorted or nearly sorted input.",
+        "c": "Incorrect. Standard Merge Sort does not generally reduce its work substantially just because the input is nearly sorted.",
+        "d": "Correct. Insertion Sort can take advantage of near-sorted order and can run in $O(n)$ time when the input is already sorted."
+      },
+      "difficulty": "beginner"
+    },
+    {
+      "question": "2. Consider a full binary min-heap containing $n$ elements with distinct keys. What is the probability that the largest element is at the last level?",
+      "answers": {
+        "a": "$1/2$",
+        "b": "1",
+        "c": "$1/n$",
+        "d": "$1/2^n$"
+      },
+      "correctAnswer": "b",
+      "explanations": {
+        "a": "Incorrect. This value does not follow from the structural and ordering properties stated in the question.",
+        "b": "Correct. In a min-heap with distinct keys, the largest element must be a leaf. In a full binary heap, all leaves are at the last level, so the probability is 1.",
+        "c": "Incorrect. The largest element is not restricted to one predetermined node among the $n$ nodes.",
+        "d": "Incorrect. This expression does not represent the placement property imposed by the min-heap structure."
+      },
+      "difficulty": "advanced"
+    },
+    {
+      "question": "3. In a min-heap, the element with the smallest key is always in which node?",
+      "answers": {
+        "a": "Leaf node",
+        "b": "First node of left subtree",
+        "c": "Root node",
+        "d": "First node of right subtree"
+      },
+      "correctAnswer": "c",
+      "explanations": {
+        "a": "Incorrect. A leaf is not required to contain the smallest key in a min-heap.",
+        "b": "Incorrect. The first node of the left subtree is not guaranteed to contain the smallest key.",
+        "c": "Correct. By the min-heap property, the root contains the smallest key.",
+        "d": "Incorrect. The first node of the right subtree is not guaranteed to contain the smallest key."
+      },
+      "difficulty": "beginner"
+    },
+    {
+      "question": "4. Heap can also be used as _______.",
+      "answers": {
+        "a": "Priority queue",
+        "b": "Stack",
+        "c": "A decreasing order array",
+        "d": "None of these"
+      },
+      "correctAnswer": "a",
+      "explanations": {
+        "a": "Correct. A heap is commonly used to implement a priority queue, where the highest- or lowest-priority element can be accessed efficiently.",
+        "b": "Incorrect. A stack follows the LIFO principle, which is different from the ordering maintained by a heap.",
+        "c": "Incorrect. A heap satisfies a parent-child ordering property but does not keep the entire array in decreasing order.",
+        "d": "Incorrect. The data structure has a standard application that matches the priority-queue model."
+      },
+      "difficulty": "beginner"
+    },
+    {
+      "question": "5. An array consists of $n$ elements. We want to create a heap using these elements. The time complexity of building a heap will be in the order of ________.",
+      "answers": {
+        "a": "$O(n^2\\log n)$",
+        "b": "$O(n)$",
+        "c": "$O(n^2)$",
+        "d": "$O(n(\\log n)^2)$"
+      },
+      "correctAnswer": "b",
+      "explanations": {
+        "a": "Incorrect. This bound is much larger than the time required by the bottom-up heap construction method.",
+        "b": "Correct. A heap can be built from an array of $n$ elements in $O(n)$ time using bottom-up construction.",
+        "c": "Incorrect. Bottom-up heap construction does not require quadratic time.",
+        "d": "Incorrect. This expression is not the standard time complexity for bottom-up heap construction."
+      },
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "6. Which of the following is the main reason Heap Sort has $O(n\\log n)$ worst-case time complexity?",
+      "answers": {
+        "a": "It performs a linear search for every element",
+        "b": "It repeatedly partitions the array into equal halves",
+        "c": "It compares every pair of elements",
+        "d": "It performs a linear number of heap adjustments, each taking up to $O(\\log n)$ time"
+      },
+      "correctAnswer": "d",
+      "explanations": {
+        "a": "Incorrect. Heap Sort does not perform a full linear search for every extracted element.",
+        "b": "Incorrect. Heap Sort does not use recursive equal-halving partitioning as its main operation.",
+        "c": "Incorrect. Comparing every pair of elements would lead to a quadratic number of comparisons.",
+        "d": "Correct. Heap construction is linear with the bottom-up method, and repeated extraction with heap restoration contributes $O(n\\log n)$ in the worst case."
+      },
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "7. Which of the following statements about Heap Sort is correct?",
+      "answers": {
+        "a": "Heap Sort always requires $O(n^2)$ time",
+        "b": "Heap Sort can be implemented in-place with $O(1)$ auxiliary space by using a max-heap",
+        "c": "Heap Sort always requires a second array of size $n$",
+        "d": "Heap Sort is stable in its standard in-place implementation"
+      },
+      "correctAnswer": "b",
+      "explanations": {
+        "a": "Incorrect. Heap Sort has a tighter worst-case bound than quadratic time.",
+        "b": "Correct. With a max-heap, each extracted maximum is placed at the end of the same array, so Heap Sort can run in-place with constant auxiliary space, apart from the input array.",
+        "c": "Incorrect. The min-heap version in this experiment uses a separate output array, but not every implementation of Heap Sort needs one.",
+        "d": "Incorrect. Standard Heap Sort is generally not stable because equal-key elements can change their relative order."
+      },
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "8. In this experiment, Heap Sort uses a min-heap to sort in ascending order. Why does this work?",
+      "answers": {
+        "a": "Because each extraction removes the smallest remaining element, so the elements come out in increasing order",
+        "b": "Because a min-heap automatically sorts the array without extraction",
+        "c": "Because a min-heap always contains the maximum element at the root",
+        "d": "Because min-heaps require no comparisons during sorting"
+      },
+      "correctAnswer": "a",
+      "explanations": {
+        "a": "Correct. The root of a min-heap is always the smallest remaining element, so repeatedly extracting it into the next output position builds the sorted order from the smallest element upward.",
+        "b": "Incorrect. A min-heap is only partially ordered, so building it does not finish the sorting process.",
+        "c": "Incorrect. This statement describes the root property of a max-heap, not a min-heap.",
+        "d": "Incorrect. Heap construction and restoration depend on comparisons between keys."
+      },
+      "difficulty": "advanced"
+    },
+    {
+      "question": "9. If the input array contains $n$ elements, what is the worst-case time complexity of Heap Sort?",
+      "answers": {
+        "a": "$O(n)$",
+        "b": "$O(\\log n)$",
+        "c": "$O(n\\log n)$",
+        "d": "$O(n^2)$"
+      },
+      "correctAnswer": "c",
+      "explanations": {
+        "a": "Incorrect. Heap Sort performs repeated heap adjustments in addition to processing the elements.",
+        "b": "Incorrect. A logarithmic bound applies to the height of the heap or an individual heap adjustment, not the complete sorting process.",
+        "c": "Correct. Heap Sort has $O(n\\log n)$ worst-case time complexity.",
+        "d": "Incorrect. The heap structure prevents the worst-case sorting time from becoming quadratic."
+      },
+      "difficulty": "advanced"
+    }
+  ]
+}

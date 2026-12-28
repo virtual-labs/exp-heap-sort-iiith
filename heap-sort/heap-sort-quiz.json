@@ -1,0 +1,154 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "1. What is the worst-case complexity of rebuilding a heap after the root has been replaced?",
+      "answers": {
+        "a": "$O(\\log n)$",
+        "b": "$O(1)$",
+        "c": "$O(n)$",
+        "d": "$O(n\\log n)$"
+      },
+      "correctAnswer": "a",
+      "explanations": {
+        "a": "Correct. Rebuilding or restoring the heap after a root replacement may require moving an element down a path whose length is at most the heap height, which is $O(\\log n)$.",
+        "b": "Incorrect. The root replacement itself can be constant time, but restoring the heap property may require several levels of adjustment.",
+        "c": "Incorrect. Restoring a heap after one root replacement does not require processing every element.",
+        "d": "Incorrect. A single heap restoration is not equivalent to performing a complete heap sort."
+      },
+      "difficulty": "beginner"
+    },
+    {
+      "question": "2. Does the rebuild operation vary for max and min heaps?",
+      "answers": {
+        "a": "True",
+        "b": "False"
+      },
+      "correctAnswer": "a",
+      "explanations": {
+        "a": "Correct. The restoration logic uses opposite comparison directions: a max-heap keeps larger keys above their children, while a min-heap keeps smaller keys above their children.",
+        "b": "Incorrect. Max-heaps and min-heaps use different ordering conditions, so their restoration comparisons are not identical."
+      },
+      "difficulty": "beginner"
+    },
+    {
+      "question": "3. What is the main purpose of the heapify operation in Heap Sort?",
+      "answers": {
+        "a": "To reverse the input array",
+        "b": "To restore the heap property after a change in the heap",
+        "c": "To remove duplicate elements",
+        "d": "To search for an element by index"
+      },
+      "correctAnswer": "b",
+      "explanations": {
+        "a": "Incorrect. Heapify changes the heap arrangement to satisfy an ordering condition; it does not simply reverse the array.",
+        "b": "Correct. Heapify rearranges elements so that the required heap property is restored.",
+        "c": "Incorrect. Heapify does not remove duplicate values.",
+        "d": "Incorrect. Heapify is a structural adjustment operation, not a search operation."
+      },
+      "difficulty": "beginner"
+    },
+    {
+      "question": "4. In a min-heap represented as an array, which relationship must hold between a parent and each of its children?",
+      "answers": {
+        "a": "Parent is always greater than both children",
+        "b": "Parent and children must always be equal",
+        "c": "Parent is less than or equal to each child",
+        "d": "Parent has no ordering relationship with its children"
+      },
+      "correctAnswer": "c",
+      "explanations": {
+        "a": "Incorrect. This relationship describes the opposite ordering from the min-heap property.",
+        "b": "Incorrect. A heap does not require equal keys among a parent and its children.",
+        "c": "Correct. In a min-heap, each parent key is less than or equal to the keys of its children.",
+        "d": "Incorrect. The heap property specifically imposes an ordering relationship between parents and children."
+      },
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "5. Which statement about building a heap from an unsorted array is correct when the bottom-up method is used?",
+      "answers": {
+        "a": "It always requires $O(n\\log n)$ time",
+        "b": "It can be done in $O(n)$ time",
+        "c": "It requires $O(n^2)$ time",
+        "d": "It requires $O(1)$ time"
+      },
+      "correctAnswer": "b",
+      "explanations": {
+        "a": "Incorrect. $O(n\\log n)$ is a valid bound for some heap-building approaches, but it is not the tight bound for bottom-up construction.",
+        "b": "Correct. Bottom-up heap construction builds a heap from an unsorted array in $O(n)$ time.",
+        "c": "Incorrect. Bottom-up heap construction does not require quadratic time.",
+        "d": "Incorrect. Constructing a heap from an arbitrary array requires work that grows with the number of elements."
+      },
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "6. During Heap Sort with a min-heap, why is the last element of the heap moved to the root after the root is extracted?",
+      "answers": {
+        "a": "To keep the tree complete, so the heap can be restored by pushing the new root down",
+        "b": "To make the root the maximum element",
+        "c": "To increase the heap size",
+        "d": "To avoid restoring the heap property"
+      },
+      "correctAnswer": "a",
+      "explanations": {
+        "a": "Correct. Moving the last element fills the empty root while keeping the tree complete; pushing it down then restores the min-heap property.",
+        "b": "Incorrect. The move does not change the min-heap into a max-heap.",
+        "c": "Incorrect. The heap loses one element with each extraction rather than growing.",
+        "d": "Incorrect. The moved element is usually out of order, so the heap property must be restored afterwards."
+      },
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "7. This experiment's min-heap Heap Sort places each extracted element in a separate output array. What is the auxiliary space complexity of the in-place version that uses a max-heap, excluding the input array?",
+      "answers": {
+        "a": "$O(n)$",
+        "b": "$O(n\\log n)$",
+        "c": "$O(\\log n)$",
+        "d": "$O(1)$"
+      },
+      "correctAnswer": "d",
+      "explanations": {
+        "a": "Incorrect. The in-place version places each extracted maximum at the end of the same array, so it does not need a separate array proportional to $n$.",
+        "b": "Incorrect. The sorting process does not allocate $O(n\\log n)$ additional storage.",
+        "c": "Incorrect. Although the heap has logarithmic height, the in-place Heap Sort does not need $O(\\log n)$ auxiliary storage for the iterative heap operations.",
+        "d": "Correct. In-place Heap Sort with a max-heap uses $O(1)$ auxiliary space when heap adjustments are iterative, whereas the output-array version used in this experiment needs $O(n)$ extra space."
+      },
+      "difficulty": "advanced"
+    },
+    {
+      "question": "8. Which sequence of steps best describes Heap Sort using a min-heap for ascending order, as in this experiment?",
+      "answers": {
+        "a": "Build a min-heap, then repeatedly move the root to the next output position, move the last element to the root and restore the heap property",
+        "b": "Build a max-heap and repeatedly move the root to the beginning without restoring the heap",
+        "c": "Repeatedly find the minimum by scanning the entire array and place it at the end",
+        "d": "Build a min-heap once and read its array from left to right"
+      },
+      "correctAnswer": "a",
+      "explanations": {
+        "a": "Correct. These steps extract the elements in increasing order and keep the remaining elements a valid min-heap after each removal.",
+        "b": "Incorrect. This sequence does not describe a min-heap procedure, and skipping the restoration would break the heap.",
+        "c": "Incorrect. Repeated full-array scans describe a different selection-based approach rather than Heap Sort.",
+        "d": "Incorrect. A min-heap is only partially ordered, so its array read from left to right is generally not sorted; extraction and restoration steps are required."
+      },
+      "difficulty": "advanced"
+    },
+    {
+      "question": "9. Why does Heap Sort have $O(n\\log n)$ worst-case time complexity?",
+      "answers": {
+        "a": "Because each of the $n$ elements is compared with every other element",
+        "b": "Because heap construction is $O(n^2)$",
+        "c": "Because each extraction can require $O(\\log n)$ adjustment and this is repeated for the elements",
+        "d": "Because the array is divided into two equal parts at every step"
+      },
+      "correctAnswer": "c",
+      "explanations": {
+        "a": "Incorrect. Comparing every pair of elements would lead to a quadratic number of comparisons.",
+        "b": "Incorrect. The bottom-up construction of the heap is not quadratic.",
+        "c": "Correct. Heap Sort performs a linear number of extraction steps, and each heap restoration can take $O(\\log n)$, resulting in $O(n\\log n)$ worst-case time.",
+        "d": "Incorrect. Heap Sort does not use recursive halving in the way merge-based algorithms do."
+      },
+      "difficulty": "advanced"
+    }
+  ]
+}
