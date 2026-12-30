@@ -4,7 +4,7 @@
 
 ### Learning Objectives of this Module:
 
-Welcome to this module on extract max! Take a look at what you will go through in this module.
+Welcome to this module on extract min! Take a look at what you will go through in this module.
 
    - The steps involved in Extract Min operation
    - A practice exercise on Extract Min operation

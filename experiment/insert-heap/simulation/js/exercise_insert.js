@@ -25,6 +25,11 @@
 // or implied, of the University of San Francisco
 
 function displayComment(text) {
+  // The animation library also sends cell values and an empty status text here
+  // (when an animation ends); ignore them so the exercise messages stay visible.
+  if (!text || String(text).trim() === "" || /^\d+$/.test(String(text).trim())) {
+    return;
+  }
   $("#nextcomment").html(text);
 }
 
@@ -41,7 +46,7 @@ class Heap extends Algorithm {
     super();
     this.holdingIndex = 0;
     this.questionState = 0;
-    this.correctAnswer = false;
+    this.correctAnswer = true;
     this.init(am);
   }
 
@@ -107,7 +112,7 @@ class Heap extends Algorithm {
       );
       this.cmd("SetForegroundColor", this.arrayLabels[i], "#0000FF");
     }
-    this.cmd("SetText", this.arrayRects[0], "INF");
+    this.cmd("SetText", this.arrayRects[0], "-INF");
     this.swapLabel1 = this.nextIndex++;
     this.swapLabel2 = this.nextIndex++;
     this.swapLabel3 = this.nextIndex++;
@@ -133,19 +138,12 @@ class Heap extends Algorithm {
     this.questionState = 1;
     this.enableUI();
     this.holdingIndex = this.currentHeapSize;
-    if (this.currentHeapSize >= ARRAY_SIZE - 1) {
-      displayComment(
-        "The heap is full. The current task is over. Please click Reset to start over.",
-      );
-      this.disableAllExceptReset();
-    }
   }
 
   swapCallback() {
-    this.holdingIndex = this.currentHeapSize;
     if (
       this.holdingIndex <= 1 ||
-      Number(this.arrayData[this.holdingIndex]) <=
+      Number(this.arrayData[this.holdingIndex]) >=
         Number(this.arrayData[Math.floor(this.holdingIndex / 2)])
     ) {
       this.correctAnswer = false;
@@ -156,25 +154,28 @@ class Heap extends Algorithm {
 
   doneCallback() {
     this.questionState = 0;
-    this.implementAction(this.done.bind(this), "");
-    this.enableUI();
     if (
       this.holdingIndex > 1 &&
-      Number(this.arrayData[this.holdingIndex]) >
+      Number(this.arrayData[this.holdingIndex]) <
         Number(this.arrayData[Math.floor(this.holdingIndex / 2)])
     ) {
       this.correctAnswer = false;
     }
 
-    if (this.currentHeapSize >= 16) {
-      if (this.correctAnswer === true) {
-        document.getElementById("nextcomment").innerHTML =
-          "Congratulation! Well done, all your answers till now are correct. You can reset or keep going.";
-      } else {
-        document.getElementById("nextcomment").innerHTML =
-          "Sorry, you got something wrong. Please click reset and try again, or go back and practice.";
-      }
+    var heapFull = this.currentHeapSize >= ARRAY_SIZE - 1;
+    var message;
+    if (this.correctAnswer === true) {
+      message = heapFull
+        ? "Congratulations! Well done, all your answers are correct. The heap is full: click Reset to start a new exercise."
+        : "Well done, all your answers till now are correct. Click Next Insertion to continue.";
+    } else {
+      message =
+        "Sorry, you got something wrong. Please click Reset and try again, or go back and practice.";
     }
+    // Shown as the last animation step: text written directly to the comment box
+    // is overwritten while the animation runs.
+    this.implementAction(this.done.bind(this), message);
+    this.enableUI();
   }
 
   clearCallback() {
@@ -281,7 +282,6 @@ class Heap extends Algorithm {
       "Inserting Element: " + insertedValue,
     );
     this.cmd("Step");
-    this.cmd("SetText", this.descriptLabel1, "Inserting Element: ");
     this.currentHeapSize++;
     this.arrayData[this.currentHeapSize] = insertedValue;
     this.cmd(
@@ -336,9 +336,12 @@ class Heap extends Algorithm {
     return this.commands;
   }
 
-  done() {
+  done(message) {
     this.commands = new Array();
     this.setIndexHighlight(this.holdingIndex, 0);
+    if (message) {
+      this.cmd("SetText", this.descriptLabel1, message);
+    }
     return this.commands;
   }
 
@@ -350,7 +353,7 @@ class Heap extends Algorithm {
       this.cmd("SetText", this.arrayRects[this.currentHeapSize], "");
       this.currentHeapSize--;
     }
-    this.cmd("SetText", this.arrayRects[0], "INF");
+    this.cmd("SetText", this.arrayRects[0], "-INF");
     return this.commands;
   }
 
@@ -358,39 +361,31 @@ class Heap extends Algorithm {
     this.insertButton.disabled = true;
     this.swapButton.disabled = true;
     this.doneButton.disabled = false;
-    this.resetButton.disabled = false;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
   }
 
   enableAllButtons() {
     this.insertButton.disabled = false;
     this.swapButton.disabled = false;
     this.doneButton.disabled = false;
-    this.resetButton.disabled = false;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
   }
 
   disableUI(event) {
-    if (this.currentHeapSize >= ARRAY_SIZE - 1) {
-      this.insertButton.disabled = true;
-      this.swapButton.disabled = true;
-      this.doneButton.disabled = false;
-      this.resetButton.disabled = false;
-      return;
-    }
+    // Reset during an animation deleted objects the animation still used.
+    this.resetButton.disabled = true;
     this.insertButton.disabled = true;
     this.swapButton.disabled = true;
     this.doneButton.disabled = true;
   }
 
   enableUI(event) {
-    if (this.currentHeapSize >= ARRAY_SIZE - 1) {
-      this.insertButton.disabled = true;
-      this.swapButton.disabled = true;
-      this.doneButton.disabled = false;
-      this.resetButton.disabled = false;
-      return;
-    }
+    // Callbacks also call this right after starting an animation; the button
+    // states are applied when the animation ends instead.
+    if (this.animationManager.currentlyAnimating) return;
+    this.resetButton.disabled = !!this.animationManager.currentlyAnimating; // no Reset mid-animation
     if (this.questionState == 0) {
-      this.insertButton.disabled = false;
+      this.insertButton.disabled = this.currentHeapSize >= ARRAY_SIZE - 1;
       this.swapButton.disabled = true;
       this.doneButton.disabled = true;
     } else {

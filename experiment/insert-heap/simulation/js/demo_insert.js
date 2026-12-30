@@ -25,6 +25,12 @@
 // or implied, of the University of San Francisco
 
 function displayComment(text) {
+  // The animation library also sends cell values (numbers, "-INF") and an empty
+  // status text when an animation ends; ignore them so messages stay visible.
+  var t = text === undefined || text === null ? "" : String(text).trim();
+  if (t === "" || /^-?\d+(\.\d+)?$/.test(t) || /^-?INF$/i.test(t)) {
+    return;
+  }
   $("#nextcomment").html(text);
 }
 
@@ -105,7 +111,7 @@ class Heap extends Algorithm {
       );
       this.cmd("SetForegroundColor", this.arrayLabels[i], "#0000FF");
     }
-    this.cmd("SetText", this.arrayRects[0], "INF");
+    this.cmd("SetText", this.arrayRects[0], "-INF");
     this.swapLabel1 = this.nextIndex++;
     this.swapLabel2 = this.nextIndex++;
     this.swapLabel3 = this.nextIndex++;
@@ -153,7 +159,7 @@ class Heap extends Algorithm {
       this.cmd("SetText", this.arrayRects[this.currentHeapSize], "");
       this.currentHeapSize--;
     }
-    this.cmd("SetText", this.arrayRects[0], "INF");
+    this.cmd("SetText", this.arrayRects[0], "-INF");
     return this.commands;
   }
 
@@ -272,7 +278,6 @@ class Heap extends Algorithm {
       "Inserting Element: " + insertedValue,
     );
     this.cmd("Step");
-    this.cmd("SetText", this.descriptLabel1, "Inserting Element: ");
     this.currentHeapSize++;
     this.arrayData[this.currentHeapSize] = insertedValue;
     // Pad for display only (4 digits, keep sign)
@@ -316,7 +321,7 @@ class Heap extends Algorithm {
     }
     while (
       currentIndex > 1 &&
-      this.arrayData[currentIndex] > this.arrayData[parentIndex]
+      this.arrayData[currentIndex] < this.arrayData[parentIndex]
     ) {
       this.swap(currentIndex, parentIndex);
       currentIndex = parentIndex;

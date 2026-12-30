@@ -33,6 +33,12 @@ const ARRAY_Y_POS = 50;
 const ARRAY_LABEL_Y_POS = 17;
 
 function displayComment(text) {
+  // The animation library also sends cell values (numbers, "-INF") and an empty
+  // status text when an animation ends; ignore them so messages stay visible.
+  var t = text === undefined || text === null ? "" : String(text).trim();
+  if (t === "" || /^-?\d+(\.\d+)?$/.test(t) || /^-?INF$/i.test(t)) {
+    return;
+  }
   $("#nextcomment").html(text);
 }
 
@@ -130,6 +136,7 @@ class Heap extends Algorithm {
   clearCallback(event) {
     this.commands = new Array();
     this.implementAction(this.clear.bind(this), "");
+    displayComment("Heap cleared. You can insert a new value.");
   }
 
   clear() {
@@ -340,6 +347,7 @@ class Heap extends Algorithm {
       this.pushDown(nextElem);
       nextElem = nextElem - 1;
     }
+    this.cmd("SetText", this.descriptLabel1, "Min heap built. Click Extract to remove the minimum.");
     return this.commands;
   }
 
@@ -357,7 +365,6 @@ class Heap extends Algorithm {
       "Inserting Element: " + insertedValue
     );
     this.cmd("Step");
-    this.cmd("SetText", this.descriptLabel1, "Inserting Element: ");
     this.currentHeapSize++;
     this.arrayData[this.currentHeapSize] = insertedValue;
     this.cmd(

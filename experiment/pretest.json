@@ -87,18 +87,18 @@
       "difficulty": "intermediate"
     },
     {
-      "question": "6. In a max-heap, which element is located at the root?",
+      "question": "6. In a min-heap, which element is located at the root?",
       "answers": {
-        "a": "The smallest element",
+        "a": "The largest element",
         "b": "The median element",
-        "c": "The largest element",
+        "c": "The smallest element",
         "d": "An arbitrary element"
       },
       "correctAnswer": "c",
       "explanations": {
-        "a": "Incorrect. A max-heap orders each parent relative to its children in the opposite direction from this description.",
+        "a": "Incorrect. A min-heap orders each parent relative to its children in the opposite direction from this description.",
         "b": "Incorrect. The heap property does not require the root to be the median.",
-        "c": "Correct. In a max-heap, every parent is greater than or equal to its children, so the maximum element is at the root.",
+        "c": "Correct. In a min-heap, every parent is smaller than or equal to its children, so the minimum element is at the root.",
         "d": "Incorrect. The root is constrained by the heap property and is not arbitrary."
       },
       "difficulty": "beginner"
@@ -121,19 +121,19 @@
       "difficulty": "advanced"
     },
     {
-      "question": "8. During Heap Sort using a max-heap, what happens after the maximum element is moved to the end of the unsorted portion?",
+      "question": "8. During Heap Sort using a min-heap, what happens after the minimum element is removed from the root and placed in the sorted output?",
       "answers": {
-        "a": "The heap size is reduced and the remaining heap is restored",
+        "a": "The last element is moved to the root, the heap size is reduced and the heap property is restored",
         "b": "The entire array is reversed immediately",
-        "c": "All elements are inserted into a second array",
-        "d": "The maximum element is moved back to the root"
+        "c": "All remaining elements are copied into a new heap",
+        "d": "The minimum element is moved back to the root"
       },
       "correctAnswer": "a",
       "explanations": {
-        "a": "Correct. The placed maximum is excluded from the heap, and the remaining heap is restored so the next maximum can be selected.",
+        "a": "Correct. The last element fills the empty root, the heap shrinks by one, and pushing the new root down restores the heap so the next minimum can be extracted.",
         "b": "Incorrect. Heap Sort does not require reversing the entire array after each extraction.",
-        "c": "Incorrect. Standard in-place Heap Sort does not require copying all elements into a second array at this step.",
-        "d": "Incorrect. The extracted maximum is kept in its final position rather than being moved back into the active heap."
+        "c": "Incorrect. The remaining elements stay in the same heap; building a new heap after every extraction is not needed.",
+        "d": "Incorrect. The extracted minimum stays in its final position in the sorted output rather than being moved back into the active heap."
       },
       "difficulty": "advanced"
     },
